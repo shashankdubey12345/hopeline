@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hopeline — Your beacon of support and hope</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji']
+          },
+          colors: {
+            brand: {
+              50: '#eef8ff',
+              100: '#d8efff',
+              200: '#b6e2ff',
+              300: '#88d0ff',
+              400: '#59b7ff',
+              500: '#3398ff',
+              600: '#2477db',
+              700: '#1e5db2',
+              800: '#1b4f8f',
+              900: '#1b4375'
+            },
+            calm: {
+              50: '#effcf9',
+              100: '#d7f7ef',
+              200: '#b3efe2',
+              300: '#82e2d0',
+              400: '#4fd0ba',
+              500: '#2bb8a3',
+              600: '#1b9284',
+              700: '#19766d',
+              800: '#185e58',
+              900: '#164e4a'
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(0,0,0,0.08)'
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Gentle background animation */
+    .bg-animated {
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.1), transparent 60%),
+                  radial-gradient(900px 600px at 90% 30%, rgba(255,255,255,0.08), transparent 60%),
+                  radial-gradient(1200px 800px at 50% 100%, rgba(255,255,255,0.06), transparent 60%),
+                  linear-gradient(120deg, #0ea5e9 0%, #22c55e 60%, #0ea5e9 100%);
+      animation: subtleShift 18s ease-in-out infinite alternate;
+    }
+    @keyframes subtleShift {
+      from { filter: hue-rotate(0deg) brightness(0.98); }
+      to { filter: hue-rotate(12deg) brightness(1.02); }
+    }
+
+    /* Focus ring helper */
+    .focus-ring:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(51, 152, 255, 0.5);
+    }
+
+    /* Hide scrollbars on certain elements for cleanliness */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="h-full font-sans text-slate-800 bg-animated">
+  <!-- App Container -->
+  <div class="min-h-screen flex flex-col">
+    <!-- Top Bar -->
+    <header class="backdrop-blur bg-white/70 dark:bg-slate-900/70 sticky top-0 z-40 border-b border-white/30 dark:border-slate-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-16 flex items-center justify-between gap-4">
+          <!-- Brand -->
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-500 to-calm-500 shadow-soft grid place-content-center">
+              <!-- Simple heart-pulse SVG -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13c2-2.5 5.5-2.5 7.5 0L12 15l1.5-2c2-2.5 5.5-2.5 7.5 0M8 13l2 2 4-6 2 4" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-lg font-semibold text-slate-900 dark:text-white">Hopeline</div>
+              <div class="text-xs text-slate-600/80 dark:text-slate-300/80">Your beacon of hope and healing</div>
+            </div>
+          </div>
+
+          <!-- Nav -->
+          <nav class="hidden md:flex items-center gap-1 flex-wrap" id="mainNav">
+            <!-- Buttons will be injected by JS for active states -->
+          </nav>
+
+          <!-- Right Controls -->
+          <div class="flex items-center gap-2">
+            <!-- Role Switcher (Demo) -->
+            <div class="hidden sm:flex items-center gap-2 bg-white/70 dark:bg-slate-800/70 backdrop-blur px-2 py-1 rounded-full border border-white/40 dark:border-slate-700/60 shadow-sm">
+              <span class="text-xs text-slate-600 dark:text-slate-300">Role:</span>
+              <button id="roleUser" class="text-xs px-3 py-1 rounded-full bg-brand-500 text-white hover:bg-brand-600 transition focus-ring">User</button>
+              <button id="roleAdmin" class="text-xs px-3 py-1 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition focus-ring">Admin</button>
+            </div>
+
+            <!-- Dark Mode -->
+            <button id="themeToggle" class="p-2 rounded-lg bg-white/70 dark:bg-slate-800/70 border border-white/40 dark:border-slate-700/60 hover:bg-white/90 dark:hover:bg-slate-700 transition focus-ring" aria-label="Toggle theme">
+              <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0 4a1 1 0 0 1-1-1v-1a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1Zm0-20a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1ZM4.22 5.64a1 1 0 0 1 1.42 0l.7.7a1 1 0 0 1-1.41 1.41l-.7-.7a1 1 0 0 1 0-1.41Zm12.02 12.02a1 1 0 0 1 1.41 0l.7.7a1 1 0 0 1-1.41 1.41l-.7-.7a1 1 0 0 1 0-1.41ZM1 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H2a1 1 0 0 1-1-1Zm20 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1Zm-16.36 7.78a1 1 0 0 1 0-1.41l.7-.7a1 1 0 0 1 1.41 1.41l-.7.7a1 1 0 0 1-1.41 0Zm12.02-12.02a1 1 0 0 1 0-1.41l.7-.7a1 1 0 1 1 1.41 1.41l-.7.7a1 1 0 0 1-1.41 0Z"/></svg>
+              <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-sky-400 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            </button>
+
+            <!-- Mobile menu -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg bg-white/70 dark:bg-slate-800/70 border border-white/40 dark:border-slate-700/60 hover:bg-white/90 dark:hover:bg-slate-700 transition focus-ring" aria-label="Open menu">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-800 dark:text-slate-200" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 6h16M4 12h16M4 18h16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div id="mobileNav" class="md:hidden hidden border-t border-white/30 dark:border-slate-800/60">
+        <div class="px-4 py-3 flex flex-wrap gap-2" id="mobileNavButtons"></div>
+      </div>
+    </header>
+
+    <!-- Banner (Maintenance Mode Demo) -->
+    <div id="maintenanceBanner" class="hidden sticky top-16 z-30 bg-amber-50/90 dark:bg-amber-900/30 text-amber-900 dark:text-amber-100 border-b border-amber-200/70 dark:border-amber-800/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-sm flex items-center gap-2">
+        <span class="inline-flex w-5 h-5 items-center justify-center rounded-full bg-amber-400 text-amber-900 font-bold">!</span>
+        Maintenance Mode (Demo): features remain usable here, but this is just a sample frontend.
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Section: Hero -->
+        <section class="rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-white/40 dark:border-slate-800/70 shadow-soft p-6 sm:p-8 mb-8">
+          <div class="flex flex-col lg:flex-row items-start gap-8">
+            <div class="flex-1">
+              <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white leading-tight">
+                Hopeline: Where healing begins and hope flourishes
+              </h1>
+              <p class="mt-3 text-slate-600 dark:text-slate-300">
+                Welcome to Hopeline, your dedicated sanctuary for mental wellness and emotional support. Connect with our supportive community, access professional resources, book confidential sessions, and take the first steps on your healing journey.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button data-nav="Chatbot" class="navBtn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow focus-ring">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H7l-3 3V4z"/></svg>
+                  Chat now
+                </button>
+                <button data-nav="Screening" class="navBtn inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-calm-600 hover:bg-calm-700 text-white shadow focus-ring">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v4H3V5a2 2 0 0 1 2-2Zm16 8v6a2 2 0 0 1-2 2H9l-4 4v-4H5a2 2 0 0 1-2-2v-6h18Z"/></svg>
+                  Take a screening
+                </button>
+              </div>
+              <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                Not for emergencies. If in danger, use the SOS button below for crisis options.
+              </p>
+            </div>
+            <div class="w-full max-w-sm">
+              <div class="rounded-2xl bg-gradient-to-br from-brand-500/20 to-calm-500/20 p-4 border border-white/50 dark:border-slate-800/60">
+                <div class="rounded-xl bg-white/80 dark:bg-slate-800/80 p-5">
+                  <h3 class="font-semibold text-slate-900 dark:text-white">Quick Stats (Demo)</h3>
+                  <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50">
+                      <div id="statChats" class="text-xl font-bold text-brand-700 dark:text-brand-300">0</div>
+                      <div class="text-xs text-slate-500">Chats</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50">
+                      <div id="statBookings" class="text-xl font-bold text-calm-700 dark:text-calm-300">0</div>
+                      <div class="text-xs text-slate-500">Bookings</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-900/50">
+                      <div id="statFlags" class="text-xl font-bold text-amber-700 dark:text-amber-300">0</div>
+                      <div class="text-xs text-slate-500">Flags</div>
+                    </div>
+                  </div>
+                  <button data-nav="Admin" class="navBtn mt-4 w-full px-4 py-2 rounded-lg bg-slate-900/90 text-white hover:bg-slate-900 focus-ring">Open Admin Dashboard</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navigation Sections -->
+        <div id="views" class="space-y-8">
+          <!-- Chatbot -->
+          <section id="view-Chatbot" class="rounded-2xl bg-white/90 dark:bg-slate-900/70 border border-white/40 dark:border-slate-800/70 shadow-soft overflow-hidden">
+            <div class="flex items-center justify-between p-4 sm:p-6 border-b border-slate-100/60 dark:border-slate-800/60">
+              <div>
+                <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Interactive Chatbot</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Friendly support, not a replacement for professional help or emergencies.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="chatClear" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition focus-ring text-sm">Clear</button>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-3">
+              <div class="md:col-span-2 p-4 sm:p-6">
+                <div id="chatWindow" class="h-[360px] overflow-y-auto pr-1 no-scrollbar">
+                  <!-- Messages injected here -->
+                </div>
+                <form id="chatForm" class="mt-4 flex items-center gap-2" autocomplete="off">
+                  <input id="chatInput" type="text" placeholder="Type how you're feeling..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus-ring" />
+                  <button type="submit" class="px-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow focus-ring">Send</button>
+                </form>
+              </div>
+              <aside class="p-4 sm:p-6 border-t md:border-l md:border-t-0 border-slate-100/60 dark:border-slate-800/60">
+                <h3 class="font-semibold text-slate-900 dark:text-white">Quick Prompts</h3>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <button class="quickPrompt px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm focus-ring" data-text="I feel anxious today.">Feeling anxious</button>
+                  <button class="quickPrompt px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm focus-ring" data-text="I'm having trouble sleeping.">Sleep troubles</button>
+                  <button class="quickPrompt px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm focus-ring" data-text="I want a short breathing exercise.">Breathing exercise</button>
+                  <button class="quickPrompt px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-sm focus-ring" data-text="Can you share mindfulness tips?">Mindfulness tips</button>
+                </div>
+                <div class="mt-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-900 dark:text-amber-100 text-xs">
+                  If you’re thinking about harming yourself or others, use the SOS button below for crisis options right away.
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Resources Hub -->
+          <section id="view-Resources" class="rounded-2xl bg-white/90 dark:bg-slate-900/70 border border-white/40 dark:border-slate-800/70 shadow-soft overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-slate-100/60 dark:border-slate-800/60">
+              <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Psychological Resources Hub</h2>
+              <div class="mt-4 flex flex-col sm:flex-row gap-3">
+                <input id="resourceSearch" type="search" placeholder="Search topics (e.g., anxiety, sleep, burnout)" class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus-ring" />
+                <div class="flex gap-2">
+                  <button data-filter="All" class="filterBtn px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm focus-ring">All</button>
+                  <button data-filter="Anxiety" class="filterBtn px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm focus-ring">Anxiety</button>
+                  <button data-filter="Mood" class="filterBtn px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm focus-ring">Mood</button>
+                  <button data-filter="Sleep" class="filterBtn px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm focus-ring">Sleep</button>
+                </div>
+              </div>
+            </div>
+            <div id="resourceList" class="p-4 sm:p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- Cards injected -->
+            </div>
+          </section>
+
+          <!-- Peer Support (Demo) -->
+          <section id="view-Peer" class="rounded-2xl bg-white/90 dark:bg-slate-900/70 border border-white/40 dark:border-slate-800/70 shadow-soft overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-slate-100/60 dark:border-slate-800/60 flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Peer-to-Peer Support (Demo)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Local-only message board. Be kind. Posts are not moderated and reset on refresh.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="peerClear" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition focus-ring text-sm">Clear All</button>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-3">
+              <div class="md:col-span-2 p-4 sm:p-6">
+                <div id="peerFeed" class="space-y-3">
+                  <!-- Posts -->
+                </div>
+              </div>
+              <aside class="p-4 sm:p-6 border-t md:border-l md:border-t-0 border-slate-100/60 dark:border-slate-800/60">
+                <h3 class="font-semibold text-slate-900 dark:text-white">Share (Demo)</h3>
+                <form id="peerForm" class="mt-3 space-y-3" autocomplete="off">
+                  <div>
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Alias (optional)</label>
+                    <input id="peerAlias" type="text" maxlength="24" placeholder="e.g., SunnyRiver" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus-ring" />
+                  </div>
+                  <div>
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Your message</label>
+                    <textarea id="peerMessage" maxlength="200" rows="3" placeholder="Write something supportive (max 200 chars)" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus-ring"></textarea>
+                    <div class="flex justify-between mt-1 text-xs text-slate-500">
+                      <span>Tips: Be kind. No personal info.</span>
+                      <span id="peerCount">0/200</span>
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full px-4 py-3 rounded-xl bg-calm-600 hover:bg-calm-700 text-white shadow focus-ring">Post</button>
+                </form>
+                <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Demo only. No real accounts, storage, or moderation.</p>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Booking (Demo) -->
+          <section id="view-Booking" class="rounded-2xl bg-white/90 dark:bg-slate-900/70 border border-white/40 dark:border-slate-800/70 shadow-soft overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-slate-100/60 dark:border-slate-800/60">
+              <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Confidential Booking (Demo)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Local preview only — no data leaves your browser. Avoid entering sensitive details.</p>
+            </div>
+            <div class="grid md:grid-cols-3">
+              <div class="p-4 sm:p-6 md:col-span-2">
+                <form id="bookingForm" class="grid sm:grid-cols-2 gap-4" autocomplete="off">
+                  <div class="sm:col-span-2">
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Preferred counselor focus</label>
+                    <select id="bookingFocus" class="mt-1 w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus-ring">
+                      <option>Anxiety</option>
+                      <option>Depression</option>
+                      <option>Stress & Burnout</option>
+                      <option>Sleep</option>
+                      <option>General Support</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Alias (optional)</label>
+                    <input id="bookingAlias" type="text" maxlength="24" placeholder="e.g., PeacefulPine" class="mt-1 w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus-ring"/>
+                  </div>
+                  <div>
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Contact preference</label>
+                    <select id="bookingContact" class="mt-1 w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus-ring">
+                      <option>Private message in app (demo)</option>
+                      <option>Email (not collected in demo)</option>
+                      <option>Phone (not collected in demo)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Date</label>
+                    <input id="bookingDate" type="date" class="mt-1 w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus-ring"/>
+                  </div>
+                  <div>
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Time</label>
+                    <input id="bookingTime" type="time" class="mt-1 w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus-ring"/>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="text-sm text-slate-600 dark:text-slate-300">Notes (optional, no personal info)</label>
+                    <textarea id="bookingNotes" rows="3" maxlength="280" class="mt-1 w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus-ring" placeholder="Briefly share what you'd like to focus on (max 280 chars)"></textarea>
+                    <div class="flex justify-end text-xs text-slate-500 mt-1"><span id="bookingCount">0/280</span></div>
+                  </div>
+                  <div class="sm:col-span-2 flex gap-3">
+                    <button type="submit" class="px-4 py-3 rounded-xl bg-calm-600 hover:bg-calm-700 text-white shadow focus-ring">Create booking</button>
+                    <button id="downloadBooking" type="button" class="px-4 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-900 text-white shadow focus-ring">Download details</button>
+                  </div>
+                </form>
+              </div>
+              <aside class="p-4 sm:p-6 border-t md:border-l md:border-t-0 border-slate-100/60 dark:border-slate-800/60">
+                <h3 class="font-semibold text-slate-900 dark:text-white">My Bookings (Local)</h3>
+                <div id="bookingList" class="mt-3 space-y-2">
+                  <!-- Items -->
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Screening -->
+          <section id="view-Screening" class="rounded-2xl bg-white/90 dark:bg-slate-900/70 border border-white/40 dark:border-slate-800/70 shadow-soft overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-slate-100/60 dark:border-slate-800/60">
+              <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Hope Assessment</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">For awareness only. Not a diagnosis or medical advice.</p>
+            </div>
+            <div class="p-4 sm:p-6">
+              <div id="screeningProgress" class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div id="screeningBar" class="h-2 bg-brand-500 w-0 transition-all"></div>
+              </div>
+              <form id="screeningForm" class="mt-4 space-y-4" autocomplete="off">
+                <!-- Questions -->
+                <div class="space-y-1">
+                  <label class="font-medium text-slate-800 dark:text-slate-200">1) Over the past 2 weeks, how often have you felt down or hopeless?</label>
+                  <div class="grid sm:grid-cols-4 gap-2">
+                    <label class="optionBtn"><input type="radio" name="q1" value="0" class="hidden"><span>Not at all</span></label>
+                    <label class="optionBtn"><input type="radio" name="q1" value="1" class="hidden"><span>Several days</span></label>
+                    <label class="optionBtn"><input type="radio" name="q1" value="2" class="hidden"><span>More than half</span></label>
+                    <label class="optionBtn"><input type="radio" name="q1" value="3" class="hidden"><span>Nearly every day</span></label>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="font-medium text-slate-800 dark:text-slate-200">2) Over the past 2 weeks, how often have you felt nervous or anxious?</label>
+                  <div class="grid sm:grid-cols-4 gap-2">
+                    <label class="optionBtn"><input type="radio" name="q2" value="0" class="hidden"><span>Not at all</span></label>
+                    <label class="optionBtn"><input type="radio" name="q2" value="1" class="hidden"><span>Several days</span></label>
+                    <label class="optionBtn"><input type="radio" name="q2" value="2" class="hidden"><span>More than half</span></label>
+                    <label class="optionBtn"><input type="radio" name="q2" value="3" class="hidden"><span>Nearly every day</span></label>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="font-medium text-slate-800 dark:text-slate-200">3) How often have sleep issues affected your day?</label>
+                  <div class="grid sm:grid-cols-4 gap-2">
+                    <label class="optionBtn"><input type="radio" name="q3" value="0" class="hidden"><span>Not at all</span></label>
+                    <label class="optionBtn"><input type="radio" name="q3" value="1" class="hidden"><span>Several days</span></label>
+                    <label class="optionBtn"><input type="radio" name="q3" value="2" class="hidden"><span>More than half</span></label>
+                    <label class="optionBtn"><input type="radio" name="q3" value="3" class="hidden"><span>Nearly every day</span></label>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="font-medium text-slate-800 dark:text-slate-200">4) How often have you felt overwhelmed by stress?</label>
+                  <div class="grid sm:grid-cols-4 gap-2">
+                    <label class="optionBtn"><input type="radio" name="q4" value="0" class="hidden"><span>Not at all</span></label>
+                    <label class="optionBtn"><input type="radio" name="q4" value="1" class="hidden"><span>Several days</span></label>
+                    <label class="optionBtn"><input type="radio" name="q4" value="2" class="hidden"><span>More than half</span></label>
+                    <label class="optionBtn"><input type="radio" name="q4" value="3" class="hidden"><span>Nearly every day</span></label>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button type="submit" class="px-4 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow focus-ring">See results</button>
+                  <button id="resetScreening" type="button" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 focus-ring">Reset</button>
+                </div>
+              </form>
+              <div id="screeningResult" class="mt-4 hidden rounded-xl border border-slate-200 dark:border-slate-800 p-4 bg-slate-50/60 dark:bg-slate-800/60"></div>
+            </div>
+          </section>
+
+          <!-- Admin Dashboard (Demo) -->
+          <section id="view-Admin" class="rounded-2xl bg-white/90 dark:bg-slate-900/70 border border-white/40 dark:border-slate-800/70 shadow-soft overflow-hidden">
+            <div class="p-4 sm:p-6 border-b border-slate-100/60 dark:border-slate-800/60 flex items-center justify-between">
+              <div>
+                <h2 class="text-xl font-semibold text-slate-900 dark:text-white">Admin Dashboard (Demo)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Local-only insights, role simulated. No real accounts or data.</p>
+              </div>
+              <div class="flex gap-2">
+                <button id="toggleMaintenance" class="px-3 py-2 rounded-lg bg-amber-500/90 hover:bg-amber-600 text-white focus-ring text-sm">Toggle Maintenance</button>
+                <button id="clearData" class="px-3 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-900 text-white focus-ring text-sm">Clear demo data</button>
+              </div>
+            </div>
+            <div class="p-4 sm:p-6 grid md:grid-cols-3 gap-4">
+              <div class="rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <div class="text-sm text-slate-500">Total Chats</div>
+                <div id="adminChats" class="mt-2 text-3xl font-bold text-brand-700 dark:text-brand-300">0</div>
+              </div>
+              <div class="rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <div class="text-sm text-slate-500">Bookings</div>
+                <div id="adminBookings" class="mt-2 text-3xl font-bold text-calm-700 dark:text-calm-300">0</div>
+              </div>
+              <div class="rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <div class="text-sm text-slate-500">Flagged Posts</div>
+                <div id="adminFlags" class="mt-2 text-3xl font-bold text-amber-700 dark:text-amber-300">0</div>
+              </div>
+
+              <div class="md:col-span-2 rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <div class="flex items-center justify-between">
+                  <div class="font-semibold">Recent Bookings (Local)</div>
+                  <button id="exportData" class="px-3 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white focus-ring text-sm">Download JSON</button>
+                </div>
+                <div id="adminBookingTable" class="mt-3 space-y-2 max-h-64 overflow-y-auto pr-1 no-scrollbar">
+                  <!-- Rows -->
+                </div>
+              </div>
+
+              <div class="rounded-xl p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <div class="font-semibold">Tools</div>
+                <div class="mt-3 space-y-2 text-sm">
+                  <label class="flex items-center gap-2">
+                    <input id="adminLimitPosts" type="checkbox" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                    Limit peer posts to 10 (demo)
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input id="adminHideResources" type="checkbox" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+                    Hide resource external links
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-white/30 dark:border-slate-800/60 bg-white/60 dark:bg-slate-900/60 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-slate-600 dark:text-slate-300">
+          Hopeline is here for you. Not medical advice. For emergencies, use SOS below.
+        </div>
+        <div class="flex gap-3">
+          <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200 underline">988 Lifeline</a>
+          <a href="https://www.samaritans.org/" target="_blank" rel="noopener noreferrer" class="text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200 underline">Samaritans</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating SOS Button -->
+  <button id="sosBtn" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white shadow-soft focus-ring inline-flex items-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+    SOS
+  </button>
+
+  <!-- SOS Modal -->
+  <div id="sosModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="text-lg font-semibold text-rose-700 dark:text-rose-300">If you’re in immediate danger</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Call your local emergency number right now.</p>
+        </div>
+        <button id="sosClose" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 focus-ring" aria-label="Close">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-700 dark:text-slate-300" viewBox="0 0 24 24" fill="currentColor"><path d="M6.225 4.811 4.811 6.225 10.586 12l-5.775 5.775 1.414 1.414L12 13.414l5.775 5.775 1.414-1.414L13.414 12l5.775-5.775-1.414-1.414L12 10.586 6.225 4.811Z"/></svg>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3">
+        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30">
+          <div class="font-medium text-rose-700 dark:text-rose-300">United States</div>
+          <div class="text-sm text-slate-700 dark:text-slate-300">Dial 988 (Suicide & Crisis Lifeline) or 911 for emergencies.</div>
+          <a href="https://988lifeline.org/" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-3 py-2 text-sm rounded-lg bg-rose-600 hover:bg-rose-700 text-white focus-ring">Visit 988 Lifeline</a>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30">
+          <div class="font-medium text-rose-700 dark:text-rose-300">United Kingdom & ROI</div>
+          <div class="text-sm text-slate-700 dark:text-slate-300">Call Samaritans: 116 123 (UK/ROI) or NHS 111 (UK).</div>
+          <a href="https://www.samaritans.org/" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-3 py-2 text-sm rounded-lg bg-rose-600 hover:bg-rose-700 text-white focus-ring">Visit Samaritans</a>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-900/30">
+          <div class="font-medium text-rose-700 dark:text-rose-300">Europe</div>
+          <div class="text-sm text-slate-700 dark:text-slate-300">Dial 112 (EU-wide emergency number).</div>
+          <a href="https://112.gov" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 px-3 py-2 text-sm rounded-lg bg-rose-600 hover:bg-rose-700 text-white focus-ring">Learn about 112</a>
+        </div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">Links open in a new tab. This app never redirects or tracks.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-3 rounded-xl bg-slate-900 text-white shadow-soft text-sm"></div>
+
+  <script>
+    // Global State (local-only demo)
+    const state = {
+      role: 'User', // or 'Admin'
+      chats: [],
+      bookings: [],
+      peerPosts: [],
+      flags: 0,
+      admin: {
+        maintenance: false,
+        limitPosts: false,
+        hideResources: false
+      }
+    };
+
+    // NAVIGATION
+    const sections = ['Chatbot', 'Resources', 'Peer', 'Booking', 'Screening', 'Admin'];
+    const navContainer = document.getElementById('mainNav');
+    const mobileNavButtons = document.getElementById('mobileNavButtons');
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+    function createNavButton(label) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      btn.dataset.nav = label;
+      btn.className = 'navBtn px-3 py-2 rounded-lg text-sm transition focus-ring hover:bg-white/60 dark:hover:bg-slate-800/60';
+      return btn;
+    }
+
+    function renderNav() {
+      navContainer.innerHTML = '';
+      mobileNavButtons.innerHTML = '';
+      sections.forEach(s => {
+        // Hide Admin tab unless role is Admin
+        if (s === 'Admin' && state.role !== 'Admin') return;
+        const btn = createNavButton(s);
+        const mb = createNavButton(s);
+        navContainer.appendChild(btn);
+        mobileNavButtons.appendChild(mb);
+      });
+      bindNav();
+      highlightActive(currentView);
+    }
+
+    function bindNav() {
+      document.querySelectorAll('.navBtn').forEach(b => {
+        b.addEventListener('click', (e) => {
+          const target = e.currentTarget.dataset.nav;
+          showView(target);
+          if (!mobileNav.classList.contains('hidden')) mobileNav.classList.add('hidden');
+        });
+      });
+    }
+
+    let currentView = 'Chatbot';
+    function showView(name) {
+      currentView = name;
+      sections.forEach(s => {
+        const el = document.getElementById('view-' + s);
+        if (!el) return;
+        if (s === name) el.classList.remove('hidden'); else el.classList.add('hidden');
+      });
+      highlightActive(name);
+    }
+
+    function highlightActive(name) {
+      document.querySelectorAll('[data-nav]').forEach(b => {
+        if (b.dataset.nav === name) {
+          b.classList.add('bg-white/80','dark:bg-slate-800/70','border','border-white/50','dark:border-slate-700/60');
+        } else {
+          b.classList.remove('bg-white/80','dark:bg-slate-800/70','border','border-white/50','dark:border-slate-700/60');
+        }
+      });
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+
+    // THEME
+    const themeToggle = document.getElementById('themeToggle');
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+    const rootEl = document.documentElement;
+    function setTheme(mode) {
+      if (mode === 'dark') rootEl.classList.add('dark'); else rootEl.classList.remove('dark');
+      iconSun.classList.toggle('hidden', mode === 'dark');
+      iconMoon.classList.toggle('hidden', mode !== 'dark');
+      localStorage.setItem('theme', mode);
+    }
+    themeToggle.addEventListener('click', () => {
+      const newMode = rootEl.classList.contains('dark') ? 'light' : 'dark';
+      setTheme(newMode);
+    });
+    setTheme(localStorage.getItem('theme') || 'light');
+
+    // ROLE SWITCHER (Demo)
+    const roleUser = document.getElementById('roleUser');
+    const roleAdmin = document.getElementById('roleAdmin');
+    function setRole(role) {
+      state.role = role;
+      roleUser.classList.toggle('bg-brand-600', role==='User');
+      roleUser.classList.toggle('text-white', role==='User');
+      roleAdmin.classList.toggle('bg-brand-600', role==='Admin');
+      roleAdmin.classList.toggle('text-white', role==='Admin');
+      renderNav();
+      if (role === 'Admin') showView('Admin'); else if (currentView === 'Admin') showView('Chatbot');
+      toast('Role set to ' + role);
+    }
+    roleUser.addEventListener('click', () => setRole('User'));
+    roleAdmin.addEventListener('click', () => setRole('Admin'));
+
+    // STATS
+    const statChats = document.getElementById('statChats');
+    const statBookings = document.getElementById('statBookings');
+    const statFlags = document.getElementById('statFlags');
+
+    function updateStats() {
+      statChats.textContent = state.chats.length;
+      statBookings.textContent = state.bookings.length;
+      statFlags.textContent = state.flags;
+
+      // Admin mirrors
+      document.getElementById('adminChats').textContent = state.chats.length;
+      document.getElementById('adminBookings').textContent = state.bookings.length;
+      document.getElementById('adminFlags').textContent = state.flags;
+      renderAdminBookings();
+    }
+
+    // TOAST
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function toast(msg) {
+      clearTimeout(toastTimer);
+      toastEl.textContent = msg;
+      toastEl.classList.remove('hidden', 'opacity-0');
+      toastEl.classList.add('opacity-100');
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0');
+        setTimeout(()=> toastEl.classList.add('hidden'), 300);
+      }, 1600);
+    }
+
+    // CHATBOT
+    const chatWindow = document.getElementById('chatWindow');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatClear = document.getElementById('chatClear');
+
+    function addMsg(role, text) {
+      const id = crypto.randomUUID();
+      const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+      const msg = { id, role, text, time };
+      state.chats.push(msg);
+      renderChatMessage(msg);
+      updateStats();
+    }
+
+    function renderChatMessage(msg) {
+      const wrap = document.createElement('div');
+      const isUser = msg.role === 'user';
+      wrap.className = 'flex ' + (isUser ? 'justify-end' : 'justify-start') + ' mb-3';
+      const bubble = document.createElement('div');
+      bubble.className = 'max-w-[80%] px-4 py-3 rounded-2xl shadow ' + (isUser ? 'bg-brand-600 text-white rounded-br-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-bl-sm');
+      bubble.innerHTML = `<div class="text-sm leading-relaxed">${escapeHTML(msg.text)}</div><div class="mt-1 text-[10px] opacity-70">${msg.time}</div>`;
+      wrap.appendChild(bubble);
+      chatWindow.appendChild(wrap);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function botReply(userText) {
+      const t = userText.toLowerCase();
+      let reply = "I'm here with you. Can you tell me a bit more?";
+      if (t.includes('anxious') || t.includes('anxiety')) {
+        reply = "Anxiety can feel heavy. Try a 4-7-8 breath: inhale 4, hold 7, exhale 8 — repeat 4 times. Want a short mindfulness tip?";
+      } else if (t.includes('sleep')) {
+        reply = "Sleep struggles are common. Try dimming screens an hour before bed and keeping a simple wind-down routine.";
+      } else if (t.includes('breath') || t.includes('breathing')) {
+        reply = "Let's do it together: inhale 4... hold 4... exhale 6. Notice your shoulders dropping. How do you feel now?";
+      } else if (t.includes('mindfulness') || t.includes('tip')) {
+        reply = "Pick an object near you. For 30 seconds, notice its color, texture, shape, and weight. That mini practice can ground you.";
+      } else if (t.includes('hurt') || t.includes('harm') || t.includes('suicide') ) {
+        reply = "I'm really sorry you’re feeling this way. You deserve immediate care. Please use the SOS button below for crisis options."
+      }
+      setTimeout(() => addMsg('bot', reply), 400);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addMsg('user', text);
+      chatInput.value = '';
+      botReply(text);
+    });
+
+    chatClear.addEventListener('click', () => {
+      state.chats = [];
+      chatWindow.innerHTML = '';
+      updateStats();
+      toast('Chat cleared');
+    });
+
+    document.querySelectorAll('.quickPrompt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chatInput.value = btn.dataset.text || '';
+        chatInput.focus();
+      });
+    });
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+    }
+
+    // RESOURCES
+    const resources = [
+      { id: 'r1', title: 'Understand Anxiety', tag: 'Anxiety', blurb: 'Short guide and grounding tips to ease anxious moments.', link: 'https://www.anxiety.org/' },
+      { id: 'r2', title: 'Mood Boosters', tag: 'Mood', blurb: 'Evidence-based small actions to lift mood gently.', link: 'https://www.mind.org.uk/information-support/tips-for-everyday-living/' },
+      { id: 'r3', title: 'Better Sleep', tag: 'Sleep', blurb: 'Wind-down ideas and sleep hygiene checklist.', link: 'https://www.sleepfoundation.org/sleep-hygiene' },
+      { id: 'r4', title: 'Mindfulness Basics', tag: 'Anxiety', blurb: 'Simple practices to be present and calm.', link: 'https://www.mindful.org/meditation/mindfulness-getting-started/' },
+      { id: 'r5', title: 'Dealing with Stress', tag: 'Mood', blurb: 'Quick exercises for tense moments and burnout prevention.', link: 'https://www.who.int/news-room/questions-and-answers/item/stress' },
+      { id: 'r6', title: 'Relaxation Audio (articles)', tag: 'Sleep', blurb: 'Read about techniques that can help you drift off.', link: 'https://www.healthline.com/health/healthy-sleep/relaxation-techniques' }
+    ];
+    const resourceList = document.getElementById('resourceList');
+    const resourceSearch = document.getElementById('resourceSearch');
+    const filterButtons = document.querySelectorAll('.filterBtn');
+
+    let currentFilter = 'All';
+    function renderResources() {
+      const q = resourceSearch.value.trim().toLowerCase();
+      const filtered = resources.filter(r => 
+        (currentFilter === 'All' || r.tag === currentFilter) &&
+        (r.title.toLowerCase().includes(q) || r.blurb.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q))
+      );
+      resourceList.innerHTML = '';
+      filtered.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-semibold text-slate-900 dark:text-white">${r.title}</div>
+              <div class="text-xs mt-1 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${r.tag}</div>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-900/20 grid place-content-center text-brand-600 dark:text-brand-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 8.09L4.26 7 12 3.91 19.74 7 12 10.09ZM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-3">${r.blurb}</p>
+          <div class="mt-4 flex gap-2">
+            <button data-id="${r.id}" class="resReadMore px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm">Quick tip</button>
+            ${ state.admin.hideResources ? '' : `<a href="${r.link}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm">Open</a>`}
+          </div>
+        `;
+        resourceList.appendChild(card);
+      });
+
+      document.querySelectorAll('.resReadMore').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const res = resources.find(x => x.id === btn.dataset.id);
+          if (!res) return;
+          const tips = {
+            'Anxiety': 'Try 5-4-3-2-1 grounding: name 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste.',
+            'Mood': 'Do one tiny win now: drink water, stretch, or write a thank-you note.',
+            'Sleep': 'Keep a calm-down buffer: 30 minutes of low-light, low-stimulation before bed.'
+          };
+          toast(tips[res.tag] || 'Here for you. Small steps help.');
+        });
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        renderResources();
+        filterButtons.forEach(b => b.classList.remove('bg-brand-600','text-white'));
+        btn.classList.add('bg-brand-600','text-white');
+      });
+    });
+    resourceSearch.addEventListener('input', renderResources);
+
+    // PEER SUPPORT
+    const peerFeed = document.getElementById('peerFeed');
+    const peerForm = document.getElementById('peerForm');
+    const peerAlias = document.getElementById('peerAlias');
+    const peerMessage = document.getElementById('peerMessage');
+    const peerCount = document.getElementById('peerCount');
+    const peerClear = document.getElementById('peerClear');
+
+    peerMessage.addEventListener('input', () => {
+      peerCount.textContent = `${peerMessage.value.length}/200`;
+    });
+
+    function renderPeer() {
+      peerFeed.innerHTML = '';
+      const list = state.admin.limitPosts ? state.peerPosts.slice(-10) : state.peerPosts;
+      list.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4';
+        row.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="text-sm text-slate-500">${new Date(item.at).toLocaleString()}</div>
+            ${ item.flagged ? '<span class="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">Flagged</span>' : '' }
+          </div>
+          <div class="mt-2">
+            <div class="text-sm font-semibold text-slate-700 dark:text-slate-300">${escapeHTML(item.alias || 'Anonymous')}</div>
+            <p class="mt-1 text-slate-800 dark:text-slate-100">${escapeHTML(item.text)}</p>
+          </div>
+          <div class="mt-3 flex gap-2">
+            <button data-id="${item.id}" class="peerReact px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm">Send kindness</button>
+            <button data-id="${item.id}" class="peerFlag px-3 py-2 rounded-lg bg-amber-500/90 hover:bg-amber-600 text-white text-sm">Report</button>
+            <button data-id="${item.id}" class="peerRemove px-3 py-2 rounded-lg bg-rose-500/90 hover:bg-rose-600 text-white text-sm">Remove</button>
+          </div>
+        `;
+        peerFeed.appendChild(row);
+      });
+
+      // Bind actions
+      peerFeed.querySelectorAll('.peerReact').forEach(b => {
+        b.addEventListener('click', () => toast('A little kindness sent ✨ (demo)'));
+      });
+      peerFeed.querySelectorAll('.peerFlag').forEach(b => {
+        b.addEventListener('click', () => {
+          const post = state.peerPosts.find(p => p.id === b.dataset.id);
+          if (!post || post.flagged) return;
+          post.flagged = true;
+          state.flags += 1;
+          renderPeer(); updateStats(); toast('Post reported');
+        });
+      });
+      peerFeed.querySelectorAll('.peerRemove').forEach(b => {
+        b.addEventListener('click', () => {
+          const i = state.peerPosts.findIndex(p => p.id === b.dataset.id);
+          if (i >= 0) {
+            if (state.peerPosts[i].flagged) state.flags = Math.max(0, state.flags - 1);
+            state.peerPosts.splice(i,1);
+            renderPeer(); updateStats(); toast('Post removed');
+          }
+        });
+      });
+    }
+
+    peerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = peerMessage.value.trim();
+      if (!text) return;
+      const post = { id: crypto.randomUUID(), alias: peerAlias.value.trim(), text, at: Date.now(), flagged: false };
+      state.peerPosts.push(post);
+      peerMessage.value = ''; peerAlias.value = '';
+      peerCount.textContent = '0/200';
+      renderPeer(); updateStats(); toast('Posted');
+    });
+    peerClear.addEventListener('click', () => {
+      state.peerPosts = []; state.flags = 0; renderPeer(); updateStats(); toast('All posts cleared');
+    });
+
+    // BOOKING (Demo)
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingAlias = document.getElementById('bookingAlias');
+    const bookingFocus = document.getElementById('bookingFocus');
+    const bookingContact = document.getElementById('bookingContact');
+    const bookingDate = document.getElementById('bookingDate');
+    const bookingTime = document.getElementById('bookingTime');
+    const bookingNotes = document.getElementById('bookingNotes');
+    const bookingCount = document.getElementById('bookingCount');
+    const bookingList = document.getElementById('bookingList');
+    const downloadBooking = document.getElementById('downloadBooking');
+
+    bookingNotes.addEventListener('input', () => {
+      bookingCount.textContent = `${bookingNotes.value.length}/280`;
+    });
+
+    function renderBookings() {
+      bookingList.innerHTML = '';
+      if (state.bookings.length === 0) {
+        bookingList.innerHTML = `<div class="text-sm text-slate-500">No bookings yet.</div>`;
+        return;
+      }
+      state.bookings.slice().reverse().forEach(b => {
+        const item = document.createElement('div');
+        item.className = 'rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3';
+        item.innerHTML = `
+          <div class="flex items-center justify-between text-sm">
+            <div class="font-semibold text-slate-800 dark:text-slate-100">${escapeHTML(b.focus)}</div>
+            <div class="text-slate-500">${b.date} @ ${b.time}</div>
+          </div>
+          <div class="mt-1 text-xs text-slate-500">Alias: ${escapeHTML(b.alias || '—')} · ${escapeHTML(b.contact)}</div>
+          ${ b.notes ? `<div class="mt-2 text-sm text-slate-700 dark:text-slate-300">${escapeHTML(b.notes)}</div>` : '' }
+          <div class="mt-2 flex gap-2">
+            <button data-id="${b.id}" class="bookingCancel px-3 py-1.5 rounded-lg bg-rose-500/90 hover:bg-rose-600 text-white text-xs">Cancel</button>
+            <button data-id="${b.id}" class="bookingCopy px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs">Copy</button>
+          </div>
+        `;
+        bookingList.appendChild(item);
+      });
+
+      bookingList.querySelectorAll('.bookingCancel').forEach(b => {
+        b.addEventListener('click', () => {
+          const i = state.bookings.findIndex(x => x.id === b.dataset.id);
+          if (i >= 0) {
+            state.bookings.splice(i,1);
+            renderBookings(); updateStats(); toast('Booking canceled');
+          }
+        });
+      });
+      bookingList.querySelectorAll('.bookingCopy').forEach(b => {
+        b.addEventListener('click', async () => {
+          const item = state.bookings.find(x => x.id === b.dataset.id);
+          if (!item) return;
+          const text = `Booking (Demo)
+Focus: ${item.focus}
+Alias: ${item.alias || '—'}
+Contact: ${item.contact}
+Date: ${item.date}
+Time: ${item.time}
+Notes: ${item.notes || '—'}`;
+          try {
+            await navigator.clipboard.writeText(text);
+            toast('Details copied');
+          } catch {
+            toast('Copy failed');
+          }
+        });
+      });
+    }
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!bookingDate.value || !bookingTime.value) {
+        toast('Please choose a date and time');
+        return;
+      }
+      const b = {
+        id: crypto.randomUUID(),
+        focus: bookingFocus.value,
+        alias: bookingAlias.value.trim(),
+        contact: bookingContact.value,
+        date: bookingDate.value,
+        time: bookingTime.value,
+        notes: bookingNotes.value.trim()
+      };
+      state.bookings.push(b);
+      renderBookings(); updateStats(); toast('Booking created (local only)');
+      bookingForm.reset(); bookingCount.textContent = '0/280';
+    });
+
+    downloadBooking.addEventListener('click', () => {
+      if (state.bookings.length === 0) { toast('No bookings to download'); return; }
+      const data = JSON.stringify(state.bookings, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'bookings-demo.json';
+      document.body.appendChild(a); a.click();
+      a.remove(); URL.revokeObjectURL(url);
+      toast('Download started');
+    });
+
+    // SCREENING
+    const screeningForm = document.getElementById('screeningForm');
+    const screeningBar = document.getElementById('screeningBar');
+    const screeningResult = document.getElementById('screeningResult');
+    const resetScreening = document.getElementById('resetScreening');
+
+    function updateProgress() {
+      const total = 4;
+      let answered = 0;
+      for (let i=1; i<=total; i++) {
+        if (screeningForm.querySelector(`input[name="q${i}"]:checked`)) answered++;
+      }
+      screeningBar.style.width = `${(answered/total)*100}%`;
+    }
+
+    screeningForm.addEventListener('change', updateProgress);
+
+    screeningForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let score = 0;
+      const values = [];
+      for (let i=1; i<=4; i++) {
+        const v = screeningForm.querySelector(`input[name="q${i}"]:checked`);
+        if (!v) { toast('Please answer all questions'); return; }
+        values.push(Number(v.value));
+      }
+      score = values.reduce((a,b)=>a+b,0);
+
+      let severity = 'Low';
+      let note = 'Keep caring routines going: sleep, movement, and social connection.';
+      let color = 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100';
+      if (score >= 4 && score <= 6) {
+        severity = 'Moderate';
+        note = 'Consider self-help resources and talking to someone you trust.';
+        color = 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-100';
+      } else if (score >= 7) {
+        severity = 'Elevated';
+        note = 'It may help to contact a qualified professional. If you feel unsafe, use SOS now.';
+        color = 'bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-100';
+      }
+
+      screeningResult.classList.remove('hidden');
+      screeningResult.innerHTML = `
+        <div class="rounded-xl p-4 ${color}">
+          <div class="font-semibold">Your result: ${severity}</div>
+          <div class="mt-1 text-sm">Score: ${score} (0–12)</div>
+          <p class="mt-2 text-sm">${note}</p>
+          <div class="mt-3 flex gap-2">
+            <button id="saveScreening" class="px-3 py-2 rounded-lg bg-slate-900/90 text-white hover:bg-slate-900 text-sm">Download result</button>
+            <button class="px-3 py-2 rounded-lg bg-calm-600 hover:bg-calm-700 text-white text-sm" data-nav="Resources">Open resources</button>
+          </div>
+          <p class="mt-3 text-xs opacity-80">This is informational. It doesn’t provide a diagnosis or medical advice.</p>
+        </div>
+      `;
+      screeningResult.querySelector('[data-nav="Resources"]').addEventListener('click', () => showView('Resources'));
+      screeningResult.querySelector('#saveScreening').addEventListener('click', () => {
+        const data = { score, severity, at: new Date().toISOString() };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'screening-result.json';
+        document.body.appendChild(a); a.click();
+        a.remove(); URL.revokeObjectURL(url);
+        toast('Download started');
+      });
+    });
+
+    resetScreening.addEventListener('click', () => {
+      screeningForm.reset();
+      updateProgress();
+      screeningResult.classList.add('hidden');
+      screeningResult.innerHTML = '';
+      toast('Screening reset');
+    });
+
+    // ADMIN DASHBOARD (Demo)
+    const maintenanceBanner = document.getElementById('maintenanceBanner');
+    const toggleMaintenance = document.getElementById('toggleMaintenance');
+    const clearData = document.getElementById('clearData');
+    const exportData = document.getElementById('exportData');
+    const adminBookingTable = document.getElementById('adminBookingTable');
+    const adminLimitPosts = document.getElementById('adminLimitPosts');
+    const adminHideResources = document.getElementById('adminHideResources');
+
+    toggleMaintenance.addEventListener('click', () => {
+      state.admin.maintenance = !state.admin.maintenance;
+      maintenanceBanner.classList.toggle('hidden', !state.admin.maintenance);
+      toast(state.admin.maintenance ? 'Maintenance on' : 'Maintenance off');
+    });
+
+    clearData.addEventListener('click', () => {
+      state.chats = [];
+      state.bookings = [];
+      state.peerPosts = [];
+      state.flags = 0;
+      renderPeer(); renderBookings(); updateStats();
+      chatWindow.innerHTML = '';
+      toast('Demo data cleared');
+    });
+
+    exportData.addEventListener('click', () => {
+      const data = {
+        chats: state.chats,
+        bookings: state.bookings,
+        peerPosts: state.peerPosts,
+        flags: state.flags
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'demo-export.json';
+      document.body.appendChild(a); a.click();
+      a.remove(); URL.revokeObjectURL(url);
+      toast('Download started');
+    });
+
+    adminLimitPosts.addEventListener('change', () => { state.admin.limitPosts = adminLimitPosts.checked; renderPeer(); });
+    adminHideResources.addEventListener('change', () => { state.admin.hideResources = adminHideResources.checked; renderResources(); });
+
+    function renderAdminBookings() {
+      adminBookingTable.innerHTML = '';
+      if (state.bookings.length === 0) {
+        adminBookingTable.innerHTML = `<div class="text-sm text-slate-500">No bookings yet.</div>`;
+        return;
+      }
+      state.bookings.slice().reverse().forEach(b => {
+        const row = document.createElement('div');
+        row.className = 'rounded-lg p-3 border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/60';
+        row.innerHTML = `
+          <div class="flex justify-between text-sm">
+            <div><span class="font-semibold">${escapeHTML(b.focus)}</span> · ${b.date} ${b.time}</div>
+            <div class="text-xs text-slate-500">Alias: ${escapeHTML(b.alias || '—')}</div>
+          </div>
+          <div class="mt-1 text-xs text-slate-500">${escapeHTML(b.contact)}</div>
+        `;
+        adminBookingTable.appendChild(row);
+      });
+    }
+
+    // SOS
+    const sosBtn = document.getElementById('sosBtn');
+    const sosModal = document.getElementById('sosModal');
+    const sosClose = document.getElementById('sosClose');
+    sosBtn.addEventListener('click', () => sosModal.classList.remove('hidden'));
+    sosClose.addEventListener('click', () => sosModal.classList.add('hidden'));
+    sosModal.addEventListener('click', (e) => { if (e.target === sosModal) sosModal.classList.add('hidden'); });
+
+    // ACCESSIBILITY: Keyboard support for option buttons
+    document.querySelectorAll('.optionBtn').forEach(label => {
+      label.classList.add('px-3','py-2','rounded-lg','bg-slate-100','dark:bg-slate-800','hover:bg-slate-200','dark:hover:bg-slate-700','cursor-pointer','text-sm','text-slate-700','dark:text-slate-200','focus-ring','flex','items-center','justify-center','text-center');
+      label.tabIndex = 0;
+      label.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const input = label.querySelector('input');
+          input.checked = true;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+    });
+
+    // INITIALIZE
+    function init() {
+      renderNav();
+      sections.forEach(s => {
+        const el = document.getElementById('view-' + s);
+        if (el && s !== currentView) el.classList.add('hidden');
+      });
+      updateStats();
+      renderResources();
+      renderPeer();
+      renderBookings();
+
+      // Seed bot greeting
+      addMsg('bot', 'Hi there! I’m your friendly support bot. I can share tips and listen. What would help right now?');
+    }
+    init();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'983f2dab3067251f',t:'MTc1ODY4NDM2Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
